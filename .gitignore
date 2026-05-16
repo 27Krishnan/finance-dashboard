@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+*.db
+*.log
+
+# Node
+node_modules/
+.next/
+out/
+build/
+.DS_Store
+
+# Temporary
+temp_attachments/
+token.json
+credentials.json
+token.pickle

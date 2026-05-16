@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Finance Mail Agent</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="ai-icon">✨</span>
+                <h1>Financial Agent</h1>
+            </div>
+            <div class="status-badge" id="agent-status-badge">
+                <span class="pulse"></span>
+                <span id="status-text">Idle</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="control-panel">
+                <button id="sync-btn" class="primary-btn">
+                    <span class="icon">🔄</span> Sync Mailbox
+                </button>
+                <p id="status-msg" class="subtext">Ready to scan for financial data</p>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="card chart-card">
+                    <h3>Portfolio Distribution</h3>
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+                <div class="card stats-card">
+                    <h3>Quick Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <label>Total Trades</label>
+                            <span id="total-trades">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Active Holdings</label>
+                            <span id="active-holdings">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="transactions">Transactions</button>
+                    <button class="tab-btn" data-tab="holdings">Holdings</button>
+                    <button class="tab-btn" data-tab="mf">Mutual Funds</button>
+                </div>
+                <div class="tab-content" id="data-list">
+                    <!-- Transactions Table -->
+                    <div id="transactions-content" class="tab-pane active">
+                        <table id="trades-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Instrument</th>
+                                    <th>Action</th>
+                                    <th>Qty</th>
+                                    <th>Price</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trades-body">
+                                <!-- Data will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Holdings Table -->
+                    <div id="holdings-content" class="tab-pane">
+                        <table id="holdings-table">
+                            <thead>
+                                <tr>
+                                    <th>Instrument</th>
+                                    <th>Quantity</th>
+                                    <th>Avg Price</th>
+                                    <th>Current Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="holdings-body">
+                                <!-- Data will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- MF Table -->
+                    <div id="mf-content" class="tab-pane">
+                        <table id="mf-table">
+                            <thead>
+                                <tr>
+                                    <th>Scheme Name</th>
+                                    <th>Units</th>
+                                    <th>NAV</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mf-body">
+                                <!-- Data will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Password Modal -->
+        <div id="password-modal" class="modal">
+            <div class="modal-content">
+                <h2>🔐 Password Required</h2>
+                <p id="modal-filename"></p>
+                <input type="text" id="password-hint" placeholder="Enter password or hint (e.g. PAN card)">
+                <div class="modal-actions">
+                    <button id="submit-hint" class="primary-btn">Submit</button>
+                    <button id="close-modal" class="secondary-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
