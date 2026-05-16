@@ -15,6 +15,7 @@ from datetime import datetime
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 import json
+import time
 
 load_dotenv()
 
@@ -25,7 +26,24 @@ if DB_URL.startswith("postgres://"):
 
 engine = create_engine(DB_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base.metadata.create_all(bind=engine)
+
+# Retry logic for database connection (Docker DNS handling)
+def init_db():
+    max_retries = 10
+    for i in range(max_retries):
+        try:
+            print(f"Connecting to database (attempt {i+1}/{max_retries})...")
+            Base.metadata.create_all(bind=engine)
+            print("Database connected and tables created!")
+            return
+        except Exception as e:
+            if i == max_retries - 1:
+                print(f"Failed to connect to database after {max_retries} attempts.")
+                raise e
+            print(f"Database not ready or DNS not resolved yet. Waiting 3s... ({str(e)})")
+            time.sleep(3)
+
+init_db()
 
 app = FastAPI(title="AI Financial OS Backend")
 security = SecurityHandler()
