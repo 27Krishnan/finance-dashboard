@@ -62,7 +62,7 @@ export default function Dashboard() {
         <StatCard title="Monthly Savings" value="₹85.0 K" change={8.4} icon={Wallet} />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Main Growth Chart */}
         <div className="lg:col-span-2 bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md">
           <h3 className="text-xl font-bold text-white mb-8">Growth Analytics</h3>
@@ -91,7 +91,7 @@ export default function Dashboard() {
         {/* Asset Allocation */}
         <div className="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md">
           <h3 className="text-xl font-bold text-white mb-8">Allocation</h3>
-          <div className="h-[300px] w-full">
+          <div className="h-[200px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -123,6 +123,27 @@ export default function Dashboard() {
                  <span className="font-bold">25%</span>
              </div>
           </div>
+        </div>
+
+        {/* AI Intelligence Sidebar */}
+        <div className="bg-white/5 border border-white/10 p-6 rounded-3xl backdrop-blur-md">
+           <div className="flex items-center gap-2 mb-6">
+              <Sparkles className="text-accent-blue" size={18} />
+              <h3 className="text-lg font-bold text-white">AI Intel</h3>
+           </div>
+           <div className="space-y-4">
+              <div className="p-4 bg-accent-blue/5 border border-accent-blue/10 rounded-2xl">
+                 <p className="text-xs text-accent-blue font-bold uppercase mb-1">Signal</p>
+                 <p className="text-sm text-slate-300">Portfolio Beta is lower than Nifty 50. You are currently in a defensive stance.</p>
+              </div>
+              <div className="p-4 bg-accent-gold/5 border border-accent-gold/10 rounded-2xl">
+                 <p className="text-xs text-accent-gold font-bold uppercase mb-1">Observation</p>
+                 <p className="text-sm text-slate-300">High overlap detected between your HDFC and Quant small-cap funds.</p>
+              </div>
+              <button className="w-full py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-sm font-medium transition-all">
+                 Ask Wealth AI
+              </button>
+           </div>
         </div>
       </div>
     </div>
